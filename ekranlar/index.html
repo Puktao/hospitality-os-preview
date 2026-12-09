@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospitality OS — Faz 2 ekranları</title>
+<meta name="claude:search" content="A step-by-step tour of the account and team screens of Hospitality OS, a hotel and restaurant operations app. Twenty real screenshots in a browser frame: sign-up, email confirmation, organization setup, two-factor authentication, team and invitations, a shared-device PIN sign-in and account activity. Use the step list or arrow keys to move through the screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product tour, the app's own quiet teal-on-white, no decoration.
+   IDEA: a guided walk through a browser window, one screen at a time, like a click-through demo.
+   PICTURE: the browser frame with the real screenshot, large, with its address bar.
+   COLOUR and TYPE: app teal #23876f, ink navy, pale grey ground; Manrope titles, DM Sans text.
+   LAYOUT: step list left (sticky on wide screens), frame right; below 900px the steps become a scroller above. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f6,#0d1719);--card:light-dark(#fff,#142126);--ink:light-dark(#14283a,#e3ecee);
+--mute:light-dark(#5d6f7b,#93a6ae);--line:light-dark(#dfe6e8,#25363c);--teal:light-dark(#23876f,#4cc3a4);
+--tealbg:light-dark(#e3f3ee,#173a33);--chrome:light-dark(#e9eef0,#1b2a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;margin:0}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+header.band{padding-bottom:12px}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:800;text-wrap:balance}
+.lede{color:var(--mute);margin:10px 0 0;max-width:68ch}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+main.band{padding-top:12px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}
+nav h3{font-size:13px;color:var(--mute);font-weight:700;margin:18px 0 6px}
+nav h3:first-child{margin-top:0}
+nav button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:none;color:var(--ink);
+  font:500 15px/1.35 "DM Sans",sans-serif;padding:9px 10px;border-radius:9px;cursor:pointer;min-height:40px}
+nav button span{font:700 12px Manrope,sans-serif;color:var(--mute);flex:none;width:20px}
+nav button:hover{background:var(--chrome)}
+nav button[aria-current=true]{background:var(--tealbg);color:var(--teal);font-weight:600}
+nav button[aria-current=true] span{color:var(--teal)}
+nav button:focus-visible,.nav-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -28px rgba(10,40,50,.35)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--chrome);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.url{flex:1;background:var(--card);border-radius:8px;padding:5px 12px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:var(--ink);font-weight:500}
+.who{flex:none;font-size:13px;font-weight:600;color:var(--teal);background:var(--tealbg);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.shot{max-height:72vh;overflow:auto;background:#f5f7f8}
+.shot img{display:block;width:100%;height:auto}
+.cap{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:18px 20px;flex-wrap:wrap}
+.cap h2{font-size:22px;line-height:1.2}
+.cap p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.pager{display:flex;gap:8px;flex:none;align-items:center}
+.count{font-size:14px;color:var(--mute);margin-right:4px;white-space:nowrap}
+.nav-btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "DM Sans",sans-serif;cursor:pointer}
+.nav-btn.next{background:var(--teal);border-color:var(--teal);color:#fff}
+.nav-btn:disabled{opacity:.4;cursor:default}
+footer.band{padding-top:8px;color:var(--mute);font-size:14px}
+footer a{color:var(--teal)}
+@media(max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  nav{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  nav h3{display:none}
+  nav button{width:auto;flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+  .shot{max-height:none}
+}
+@media(max-width:600px){.who{display:none}.cap h2{font-size:19px}.pager{width:100%}.pager .nav-btn{flex:1}}
+@media(prefers-reduced-motion:no-preference){.shot img{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p style="margin:0 0 14px"><a href="../" style="color:var(--teal);font-weight:600;text-decoration:none">← Önizleme ana sayfası</a></p>
+  <h1>Faz 2: hesaplar, ekip ve paylaşılan cihaz</h1>
+  <p class="lede">Uygulamanın gerçekten çalışan hâlinden 20 ekran, uçtan uca tarayıcı testinin akış sırasıyla: bir otel sahibi kaydolur, organizasyonu ve iki adımlı doğrulamayı kurar, bir müdür ve bir çalışan davet eder; e-postası olmayan personel ortak tablette PIN ile girer.</p>
+  <p class="note">Görüntüler 9 Aralık 2026'da yerel ortamda alındı. İsimler, e-postalar, PIN ve cihaz sırrı o çalıştırmanın test verileri; gerçek kişi veya müşteri verisi yok.</p>
+</div></header>
+<main class="band"><div class="wrap grid">
+  <nav id="steps" aria-label="Ekranlar"></nav>
+  <section class="frame" aria-live="polite">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url"></div><div class="who" id="who"></div></div>
+    <div class="shot" id="shotBox"><img id="img" alt=""></div>
+    <div class="cap">
+      <div><h2 id="title"></h2><p id="text"></p></div>
+      <div class="pager"><span class="count" id="count"></span>
+        <button class="nav-btn" id="prev" type="button">Önceki</button>
+        <button class="nav-btn next" id="next" type="button">Sonraki</button></div>
+    </div>
+  </section>
+</div></main>
+<footer class="band"><div class="wrap">Ok tuşlarıyla da gezebilirsin. Kaynak kod: <a href="https://github.com/Puktao/hospitality-platform">github.com/Puktao/hospitality-platform</a> (private).</div></footer>
+<script>
+{
+const S=[
+ ["Kayıt ve kurulum","sign-up","Sahip","Kayıt","Ad, iş e-postası ve en az 12 karakterlik şifre. Şifre Argon2id ile saklanır."],
+ ["Kayıt ve kurulum","sign-up","Sahip","E-postanı kontrol et","Giriş için e-posta doğrulaması zorunlu. Yanıt, adresin daha önce kayıtlı olup olmadığını belli etmez."],
+ ["Kayıt ve kurulum","verify-email?token=…","Sahip","E-posta doğrulandı","E-postadaki tek kullanımlık bağlantı açıldı; token veritabanında özetlenmiş (hash) tutulur."],
+ ["Kayıt ve kurulum","onboarding","Sahip","Organizasyonu kur","Organizasyon adı, ilk tesis ve ülke. Saat dilimi tarayıcıdan gelir (burada Europe/Istanbul)."],
+ ["Kayıt ve kurulum","account/security","Sahip","İki adımlı doğrulama zorunlu","Sahip ve genel müdür rolleri iki adımlı doğrulama (TOTP) kurmadan ekip sayfasına giremez; doğrudan buraya yönlendirilir."],
+ ["Kayıt ve kurulum","account/security","Sahip","Doğrulama uygulamasını bağla","Şifre tekrar istenir, QR kod ve 10 tek kullanımlık yedek kod gösterilir."],
+ ["Kayıt ve kurulum","account/security","Sahip","İki adımlı doğrulama açık","İlk kod onaylanınca etkinleşir; bundan sonra girişte kod sorulur."],
+ ["Ekip yönetimi","team","Sahip","Ekip sayfası","Departman ekleme, e-posta ile davet, e-postasız personel için PIN, ortak cihaz kaydı. PIN ve cihaz sırrı yalnızca bir kez gösterilir."],
+ ["Davetler","invitations/accept?token=…","Müdür","Davet bağlantısı","Davet edilen kişi bağlantıyı oturum açmadan açar ve hesap oluşturmaya yönlendirilir."],
+ ["Davetler","invitations/accept?token=…","Müdür","Organizasyona hoş geldin","Hesap açıp e-postasını doğruladıktan sonra davete geri döner ve katılır."],
+ ["Davetler","team","Müdür","Müdürün gördüğü ekip","Departman müdürü yalnızca kendi kapsamındakileri görür; sahibi görmez ve yalnızca kendinden alt rolleri (süpervizör, çalışan) verebilir."],
+ ["Davetler","team","Çalışan","Çalışanın görünümü","Saha çalışanının ekip yönetme yetkisi yok; sayfa bunu açıkça söyler."],
+ ["Davetler","invitations/accept?token=…","Başka hesap","Kullanılmış davet","Bir kez kabul edilmiş davet bağlantısı başka bir hesapla tekrar kullanılamaz."],
+ ["Paylaşılan cihaz","device","Tablet","Cihazı kur","Tablete, ekip sayfasında bir kez gösterilen cihaz sırrı girilir. Sır, sayfa betiklerinin okuyamadığı bir çerezde saklanır."],
+ ["Paylaşılan cihaz","device","Tablet","Kim giriş yapıyor?","Cihazın tesisindeki PIN'li personel listelenir."],
+ ["Paylaşılan cihaz","device","Tablet","Yanlış PIN","Hatalı PIN reddedilir; mesaj, hangi bilginin yanlış olduğunu söylemez."],
+ ["Paylaşılan cihaz","device","Tablet","PIN ile giriş","Elif Kaya e-postasız giriş yaptı; oturum bu cihaza bağlı."],
+ ["Tekrar giriş ve güvenlik","sign-in","Sahip","Giriş","Sahip çıkış yapıp tekrar giriyor."],
+ ["Tekrar giriş ve güvenlik","sign-in","Sahip","Doğrulama kodu","Şifreden sonra uygulamadaki 6 haneli kod (veya bir yedek kod) istenir."],
+ ["Tekrar giriş ve güvenlik","account/security","Sahip","Hesap hareketleri","Girişler, e-posta doğrulama ve iki adımlı doğrulama açılışı kaydedilir; kişi yalnızca kendi geçmişini görür."]
+];
+const files=["01-sign-up","02-check-email","03-email-confirmed","04-onboarding","05-mfa-required","06-mfa-setup","07-mfa-on","08-team-owner","09-invitation","10-welcome","11-team-manager","12-frontline","13-invitation-used","14-device-setup","15-device-pick","16-wrong-pin","17-device-signed-in","18-sign-in","19-totp","20-activity"];
+const $=id=>document.getElementById(id);
+const nav=$("steps");let html="",last="";
+S.forEach((s,i)=>{if(s[0]!==last){html+=`<h3>${s[0]}</h3>`;last=s[0]}html+=`<button type="button" data-i="${i}"><span>${i+1}</span>${s[3]}</button>`});
+nav.innerHTML=html;
+const btns=[...nav.querySelectorAll("button")];
+let cur=0;
+const pre=i=>{if(i>=0&&i<S.length){const im=new Image();im.src=`shots/${files[i]}.jpg`}};
+function show(i,push){
+  cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
+  $("img").src=`shots/${files[cur]}.jpg`;$("img").alt=`${s[3]} ekranı`;
+  $("url").innerHTML=`https://app.ornek/<b>${s[1]}</b>`;$("who").textContent=s[2];
+  $("title").textContent=s[3];$("text").textContent=s[4];
+  $("count").textContent=`${cur+1} / ${S.length}`;
+  $("prev").disabled=cur===0;$("next").disabled=cur===S.length-1;
+  btns.forEach((b,j)=>b.setAttribute("aria-current",j===cur?"true":"false"));
+  $("shotBox").scrollTop=0;
+  btns[cur].scrollIntoView({block:"nearest",inline:"nearest"});
+  if(push){const h="#s"+String(cur+1).padStart(2,"0");if(location.hash!==h)location.hash=h}
+  pre(cur+1);pre(cur-1);
+}
+const fromHash=()=>{const m=/^#s(\d{2})$/.exec(location.hash);return m?Number(m[1])-1:0};
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(Number(b.dataset.i),true)});
+$("prev").addEventListener("click",()=>show(cur-1,true));
+$("next").addEventListener("click",()=>show(cur+1,true));
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")show(cur+1,true);if(e.key==="ArrowLeft")show(cur-1,true)});
+window.addEventListener("hashchange",()=>{const i=fromHash();if(i!==cur)show(i,false)});
+show(fromHash(),false);
+}
+</script>
+</body>
+</html>

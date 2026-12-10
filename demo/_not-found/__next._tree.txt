@@ -1,4 +1,4 @@
-:HL["/hospitality-os-preview/demo/_next/static/chunks/28kki2hgaxybk.css","style"]
+:HL["/hospitality-os-preview/demo/_next/static/chunks/22nrv0_smbdhi.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"kh62mxhCmfvFY5HIg475w","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"dZMj8ZnYU3RLPNu7RTq99","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

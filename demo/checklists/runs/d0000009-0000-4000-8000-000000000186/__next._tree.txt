@@ -1,0 +1,9 @@
+:HL["/hospitality-os-preview/demo/_next/static/chunks/0iew7lxp_2v-h.css","style"]
+:HL["/hospitality-os-preview/demo/_next/static/media/dm_sans_latin-s.p.1s4u406o5xv9o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/hospitality-os-preview/demo/_next/static/media/manrope_latin-s.p.3mbsihvb8fg7z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"runId","t":"d","k":"d0000009-0000-4000-8000-000000000186","s":[]},"h":96,"c":"$Q5"}]]
+3:[["children",{"s":"runs","h":96,"c":"$Q4"}]]
+2:[["children",{"s":"checklists","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(workspace)","h":96,"c":"$Q2"}]]
+0:{"b":"vahq3oU_2U6POp352R4YD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
